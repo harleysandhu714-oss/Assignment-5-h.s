@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IN RAINBOWS // The Pay-What-You-Want Experiment</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Grunge Display + Typewriter Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Subtle analog film grain + CRT scanline overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="rainbow-strip" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="container">
+      <p class="stamp">BDES2302 // ASSIGNMENT 04 // OCT 2007</p>
+      <h1 class="glitch-title">
+        <span class="rainbow-word">IN RAINBOWS</span><br />
+        PAY WHAT YOU WANT
+      </h1>
+      <p class="subtitle">
+        In October 2007, Radiohead walked away from EMI, gave fans 10 days’ notice,
+        and let listeners decide what their seventh studio album was worth.
+      </p>
+      <p class="byline">ARCHIVE BY HARLEY SANDHU — DEC 2026</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Narrative Intro -->
+    <section class="narrative">
+      <div class="section-tag">00 / CONTEXT</div>
+      <h2>Breaking the Label Machine</h2>
+      <p>
+        For decades, the music industry ran on a rigid script: sign to a major label,
+        spend months teasing a lead single, press millions of CDs, and charge a fixed $15
+        at retail. After finishing their contract with EMI, Radiohead skipped the
+        middleman entirely.
+      </p>
+      <p>
+        With zero radio singles and zero retail partners, the band launched a bare-bones
+        website offering a digital download of <em>In Rainbows</em>. The price box was
+        completely blank—fans could type <strong>$0</strong>, <strong>$5</strong>,
+        or <strong>$50</strong>. Critics called it suicide; the band called it an experiment.
+      </p>
+    </section>
+
+    <!-- Key Metrics -->
+    <section class="stats-grid">
+      <div class="stat-card red">
+        <span class="stat-value">1.2M+</span>
+        <span class="stat-label">EST. DIGITAL DOWNLOADS (FIRST 30 DAYS)</span>
+      </div>
+      <div class="stat-card yellow">
+        <span class="stat-value">$6.00</span>
+        <span class="stat-label">AVG. PAID PER PAYING FAN (EST.)</span>
+      </div>
+      <div class="stat-card cyan">
+        <span class="stat-value">#1</span>
+        <span class="stat-label">BILLBOARD 200 &amp; UK PHYSICAL DEBUT</span>
+      </div>
+    </section>
+
+    <!-- Chart 1: Doughnut -->
+    <section class="story-block">
+      <div class="section-tag">01 / PRICING DISTRIBUTION</div>
+      <h2>What Did Fans Actually Pay?</h2>
+      <p>
+        The biggest question was blunt: if you give an album away for free, will anyone
+        still pay? According to market research from comScore covering the first 29 days,
+        roughly <strong>62% of downloaders paid nothing at all</strong>.
+      </p>
+      <p>
+        On paper, that looks bleak—until you count the remaining <strong>38%</strong>.
+        Because Radiohead owned the masters and bypassed label cuts, a fraction of fans
+        paying $4–$10+ wired millions straight to the band.
+      </p>
+      <div class="chart-card">
+        <div class="chart-header">FIG. 01 — INITIAL DOWNLOAD PRICE BREAKDOWN (%)</div>
+        <div class="chart-wrapper">
+          <canvas id="paidDoughnutChart"></canvas>
+        </div>
+      </div>
+      <p class="caption">
+        SOURCE: 2007 comScore industry estimates covering initial direct-download window.
+      </p>
+    </section>
+
+    <!-- Chart 2: Bar Chart -->
+    <section class="story-block">
+      <div class="section-tag">02 / REVENUE &amp; PHYSICAL REACH</div>
+      <h2>Free Digital Fueled Physical Sales</h2>
+      <p>
+        The blank price box was never meant to kill physical music—it acted as the
+        loudest guerrilla marketing campaign of the decade. Weeks after fans downloaded
+        the album for free, Radiohead dropped a retail CD/vinyl edition alongside an
+        <strong>$80 Discbox</strong> collector’s set.
+      </p>
+      <p>
+        Within a year, <em>In Rainbows</em> outsold their previous album
+        (<em>Hail to the Thief</em>) in physical copies while delivering drastically higher
+        margins than a standard major-label deal.
+      </p>
+      <div class="chart-card">
+        <div class="chart-header">FIG. 02 — ESTIMATED COPIES BY RELEASE PHASE (MILLIONS)</div>
+        <canvas id="revenueChart"></canvas>
+      </div>
+      <p class="caption">
+        SOURCE: Reported industry estimates (Warner Chappell / Music Ally).
+      </p>
+    </section>
+
+    <!-- Chart 3: Rollout Timeline Comparison -->
+    <section class="story-block">
+      <div class="section-tag">03 / THE 10-DAY SHOCKWAVE</div>
+      <h2>Traditional Label vs. Direct Drop</h2>
+      <p>
+        Beyond the price tag, Radiohead shattered the industry’s timeline. A typical
+        major-label album spends <strong>12 to 20 weeks</strong> building hype with
+        singles, press tours, and retail leaks. Radiohead announced
+        <em>In Rainbows</em> on October 1, 2007—and released it just <strong>10 days later</strong>.
+      </p>
+      <div class="chart-card">
+        <div class="chart-header">FIG. 03 — WEEKS FROM ANNOUNCEMENT TO RELEASE</div>
+        <canvas id="rolloutChart"></canvas>
+      </div>
+      <p class="caption">
+        SOURCE: Typical 2007 major-label promotional cycle vs. In Rainbows announcement-to-drop schedule.
+      </p>
+    </section>
+
+    <!-- Conclusion / Punchline -->
+    <section class="narrative">
+      <div class="section-tag">04 / THE PUNCHLINE</div>
+      <h2>Why It Still Matters</h2>
+      <p>
+        Few artists had the leverage to copy Radiohead’s exact gamble, yet the
+        <em>In Rainbows</em> blueprint directly shaped modern direct-to-fan ecosystems
+        like Bandcamp, Patreon, and limited vinyl drops. It proved that trust and direct
+        access to listeners can outweigh locking down every single download.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        BUILT WITH HTML / CSS / JS / CHART.JS // HOSTED ON GITHUB PAGES<br />
+        DATA NOTE: Internal sales were never officially published; charts reflect widely cited 2007–2008 industry estimates.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Grunge Cassette Audio Toggle -->
+  <div class="tape-player" id="tapePlayer">
+    <button id="audioToggle" class="tape-btn" aria-label="Toggle background instrumental">
+      <span class="tape-dot" id="tapeDot"></span>
+      <span id="audioLabel">PLAY TAPE</span>
+    </button>
+    <div class="tape-meta">
+      <span class="tape-title">JIGSAW FALLING INTO PLACE</span>
+      <span class="tape-sub">INSTRUMENTAL // LOOP</span>
+    </div>
+    <!-- Drop your own instrumental MP3 named '0926 (1).mp3' in this folder -->
+    <audio id="bgAudio" src="0926 (1).mp3" loop preload="auto"></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

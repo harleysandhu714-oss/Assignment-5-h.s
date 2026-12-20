@@ -1,0 +1,323 @@
+:root {
+  --bg: #0a0a0c;
+  --surface: #121215;
+  --text: #e6e1d6;     /* aged bone white */
+  --muted: #9a958b;    /* warm weathered grey */
+  --border: #2e2c2a;
+  --red: #d9381e;      /* distressed vermilion */
+  --orange: #e06d2e;   /* burnt orange */
+  --yellow: #e0a82e;   /* bruised ochre */
+  --cyan: #2b9eb3;     /* faded CRT cyan */
+  --purple: #6b3fa0;   /* deep ink violet */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "IBM Plex Sans", -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  overflow-x: hidden;
+  position: relative;
+  padding-bottom: 5.5rem;
+}
+
+/* Analog paper grain + faint CRT scanlines */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.06;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.15) 0px,
+      rgba(255, 255, 255, 0.15) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Distressed top rainbow bar */
+.rainbow-strip {
+  height: 6px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  background: linear-gradient(
+    90deg,
+    var(--red) 0%,
+    var(--orange) 20%,
+    var(--yellow) 40%,
+    var(--cyan) 65%,
+    var(--purple) 100%
+  );
+}
+
+.container {
+  width: min(820px, 90%);
+  margin: 0 auto;
+}
+
+/* Hero Section */
+.hero {
+  padding: 5.5rem 0 3.75rem;
+  border-bottom: 2px dashed var(--border);
+  margin-bottom: 3.5rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(217, 56, 30, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(107, 63, 160, 0.15), transparent 45%);
+}
+
+.stamp {
+  display: inline-block;
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--bg);
+  background: var(--text);
+  padding: 0.25rem 0.65rem;
+  font-weight: 700;
+  margin-bottom: 1.4rem;
+  transform: rotate(-1deg);
+}
+
+.glitch-title {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  text-shadow: 3px 3px 0 rgba(217, 56, 30, 0.5), -2px -2px 0 rgba(43, 158, 179, 0.35);
+}
+
+.rainbow-word {
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 58ch;
+  border-left: 3px solid var(--red);
+  padding-left: 1rem;
+}
+
+.byline {
+  font-family: "Space Mono", monospace;
+  margin-top: 1.75rem;
+  font-size: 0.78rem;
+  color: #6f6a61;
+  letter-spacing: 0.06em;
+}
+
+/* Section Typography */
+.narrative,
+.story-block {
+  margin-bottom: 3.5rem;
+}
+
+.section-tag {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+  margin-bottom: 0.45rem;
+}
+
+h2 {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+p strong {
+  color: var(--text);
+  background: rgba(217, 56, 30, 0.18);
+  padding: 0 0.25rem;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem 1rem;
+  text-align: left;
+}
+
+.stat-card.red {
+  border-top: 4px solid var(--red);
+  box-shadow: 5px 5px 0 rgba(217, 56, 30, 0.25);
+}
+
+.stat-card.yellow {
+  border-top: 4px solid var(--yellow);
+  box-shadow: 5px 5px 0 rgba(224, 168, 46, 0.22);
+}
+
+.stat-card.cyan {
+  border-top: 4px solid var(--cyan);
+  box-shadow: 5px 5px 0 rgba(43, 158, 179, 0.25);
+}
+
+.stat-value {
+  display: block;
+  font-family: "Anton", sans-serif;
+  font-size: 2.3rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* Chart Cards */
+.chart-card {
+  background: var(--surface);
+  border: 1px solid #3c3935;
+  padding: 1.5rem;
+  margin: 1.25rem 0 0.75rem;
+  box-shadow: 6px 6px 0 #1f1e1c;
+}
+
+.chart-header {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--yellow);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.chart-wrapper {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.caption {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  color: #6f6a61;
+  letter-spacing: 0.04em;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 2px dashed var(--border);
+  padding: 2.25rem 0 3rem;
+  margin-top: 3rem;
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  color: #6f6a61;
+  letter-spacing: 0.05em;
+}
+
+/* Floating Grunge Cassette Player */
+.tape-player {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--surface);
+  border: 1px solid #4a4640;
+  box-shadow: 4px 4px 0 var(--red);
+  padding: 0.55rem 0.9rem;
+}
+
+.tape-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  padding: 0.4rem 0.75rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tape-btn:hover {
+  background: var(--yellow);
+}
+
+.tape-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  display: inline-block;
+}
+
+.tape-dot.playing {
+  background: #22c55e;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.tape-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.tape-title {
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+
+.tape-sub {
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
